@@ -81,9 +81,10 @@
     const upcoming = state.bills.filter((b) => !b.paidMonths.includes(curMonth))
       .sort((a, b) => a.dueDay - b.dueDay).slice(0, 4);
     const recent = [...txMonth()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+    const monthName = new Date(curMonth + "-01T00:00:00").toLocaleDateString("en-GB", { month: "long" });
     view.innerHTML = `
     <section class="hero">
-      <h1>November money, under control.</h1>
+      <h1>${monthName} money, under control.</h1>
       <p>The Hartono household has earned <b>${fmt(inc)}</b> this month, spent <b>${fmt(sp)}</b>, and kept <b>${fmt(left)}</b> — a savings rate of <b>${rate}%</b> against a ${state.settings.savingsTargetPct}% target.</p>
     </section>
     <section class="cards">

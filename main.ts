@@ -34,3 +34,9 @@ writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 }),
 );
+
+// RumahBudget's own hand-in note: name what was handed in, so a plain run of
+// this program (in a terminal, not just under the scorer) confirms the site,
+// its screenshots and its dossier all landed in the output directory.
+console.log(`RumahBudget handed in: app/ + screenshots/ copied to ${out}, dossier.json written there.`);
+console.log('The site is static: open app/index.html in a browser, or serve it with `node serve.ts`.');
